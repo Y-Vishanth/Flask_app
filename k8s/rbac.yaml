@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+
+data:
+  policy.csv: |
+    g, vishanth, role:admin
+    p, mahesh, applications, sync, default/*, allow
+
+  policy.default: role:readonly

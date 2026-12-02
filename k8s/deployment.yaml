@@ -1,9 +1,13 @@
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
-  name: flask-app
+  name: demo-deployment
+  labels:
+    app: flask-app
+
 spec:
-  replicas: 2
+  replicas: 3
 
   selector:
     matchLabels:
@@ -16,7 +20,8 @@ spec:
 
     spec:
       containers:
-      - name: flask-app
-        image: vishanth007/flask-app:latest
-        ports:
-        - containerPort: 5000
+        - name: python-rest-api
+          image: vishanth007/eks-push:v2
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
