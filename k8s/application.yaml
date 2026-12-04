@@ -12,7 +12,7 @@ metadata:
     # - resources-finalizer.argocd.argoproj.io/background
   # Add labels to your application object.
   labels:
-    name: argocd
+    name: argocd   
 spec:
   # The project the application belongs to.
   project: default
@@ -23,7 +23,7 @@ spec:
     targetRevision: main  # For Helm, this refers to the chart version.
     path: k8s
   destination:
-    server: https://kubernetes.default.svc
+    server: arn:aws:eks:us-east-1:637675605421:cluster/vishanth-eks
     namespace: default
   syncPolicy:
     automated: # automated sync by default retries failed attempts 5 times with following delays between attempts ( 5s, 10s, 20s, 40s, 80s ); retry controlled using `retry` field.
