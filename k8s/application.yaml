@@ -1,14 +1,18 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
+
 metadata:
-  name: guestbook
+  name: vishanth-argocd
   namespace: argocd
+
 spec:
   project: default
+
   source:
-    repoURL: https://github.com/argoproj/argocd-example-apps
-    targetRevision: HEAD
-    path: guestbook
+    repoURL: https://github.com/Y-Vishanth/Flask_app
+    targetRevision: main
+    path: k8s
+
   destination:
-    name: in-cluster
+    name: vishanth-eks
     namespace: default
